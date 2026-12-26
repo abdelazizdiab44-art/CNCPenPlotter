@@ -1,36 +1,97 @@
 # PenBot A4 — The Outliers
 
-Desktop control app and hardware files for an A4 pen plotter (Python, PySide6, MATLAB, Arduino Uno).
-The interface is in English, with a one-click switch to Arabic.
+**An A4 CNC Pen Plotter with an Interactive Desktop GUI**
 
-![The finished drawing](docs/images/the_art.jpeg)
+PenBot A4 is an automated writing and drawing machine designed to convert digital inputs into physical drawings on A4 paper.
 
-![App screenshot](docs/images/app.png)
+The project combines mechanical design, electronics, embedded systems, MATLAB, and Python to create a complete CNC plotting system controlled through an intuitive Graphical User Interface (GUI).
 
-## Run
+![PenBot A4 CAD Assembly](docs/images/solidworks_assembly.jpeg)
+
+## Project Overview
+
+The main goal of this project is to build a complete CNC Pen Plotter with a user-friendly GUI that allows users to control the machine without needing to interact directly with the source code.
+
+Through the desktop application, users can enter commands, prepare drawings, control the pen, and manage the entire plotting process from one interface.
+
+## How It Works
+
+1. **Launch the GUI** — Open the desktop application.
+2. **Choose Your Operation** — Select text writing, image drawing, or manual control.
+3. **Enter Your Input** — Provide the required text, drawing, or movement commands through the interface.
+4. **Generate the Path** — MATLAB processes the input and generates the required movement path.
+5. **Preview the Job** — Use the built-in simulation to visualize the plotting process.
+6. **Control the Machine** — Connect the Arduino Uno and send commands to the physical hardware.
+
+## Main Features
+
+- Interactive Desktop GUI built with Python and PySide6.
+- English and Arabic interface support.
+- Manual machine control.
+- Text-to-path generation using MATLAB.
+- A4 drawing workspace.
+- On-screen machine simulation.
+- Job execution with Pause and Stop controls.
+- Job history and application settings.
+- Arduino serial communication.
+- Mechanical CAD design and electronic circuit documentation.
+
+## Software & Technologies
+
+- Python
+- PySide6
+- MATLAB
+- Arduino Uno
+- Serial Communication
+- SolidWorks
+
+## Project Structure
+
+| Path | Description |
+|---|---|
+| `main.py` | Application entry point |
+| `ui/` | GUI pages, window, controller, themes, and translations |
+| `matlab/` | MATLAB path generation |
+| `matlab_bridge.py` | Python-MATLAB integration |
+| `serial_controller.py` | Arduino serial communication |
+| `hardware/` | Mechanical CAD files and circuit diagrams |
+| `tools/` | Development and testing tools |
+| `test_images/` | Sample drawing images |
+| `docs/` | Project documentation, images, and presentation |
+
+## Installation & Setup
+
+Install the required Python packages:
 
 ```bash
 pip install -r requirements.txt
+```
+
+Run the application:
+
+```bash
 python main.py
 ```
 
-Path generation from text uses MATLAB (`matlab` must be in PATH).
+**MATLAB Requirement:** MATLAB must be installed and accessible through the system PATH for text-to-path generation.
 
-## Features
+## Hardware Communication
 
-Dashboard, manual control, text writing, A4 drawing area, job execution with pause and stop, job history, settings, and English/Arabic interface.
+The application communicates with Arduino Uno through serial communication.
 
-With simulation on, jobs run on the on-screen model. After **Connect Arduino**, commands are sent over serial (`G1`/`P x y pen`, `PEN:0|1`, `HOME`, `STOP`); the firmware must reply `ok`. The firmware is not included, and the hardware link has not been tested.
+Supported commands include:
 
-## Project structure
+- `G1` / `P x y pen` — Movement commands.
+- `PEN:0|1` — Pen control.
+- `HOME` — Return to home position.
+- `STOP` — Stop the current operation.
 
-| Path | Contents |
-|---|---|
-| `main.py` | Entry point |
-| `ui/` | Window, pages, controller, theme and translations |
-| `matlab_bridge.py`, `matlab/` | Path generation |
-| `serial_controller.py` | Arduino serial communication |
-| `tools/`, `test_images/` | Test image generator and samples |
-| `hardware/` | CAD files and circuit diagram |
-| `hardware/cad/Cnc_Pen_Holder/` | Servo (SG90) pen holder: SolidWorks parts, assembly and STEP |
-| `docs/` | Photos and presentation |
+The Arduino firmware must respond with `ok`.
+
+**Note:** The firmware is not included in this repository, and the physical hardware communication has not yet been tested.
+
+## Project Team
+
+**The Outliers**
+
+An engineering project combining software, electronics, mechanical design, and automation to bring digital drawings into the physical world.
